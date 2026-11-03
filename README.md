@@ -1,5 +1,6 @@
 # AkiConvert
 
+[![Website](https://img.shields.io/badge/site-akiromusic.github.io-6D82FF)](https://akiromusic.github.io/AkiConvert/)
 [![License](https://img.shields.io/github/license/AkiroMusic/AkiConvert?label=License)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiConvert)](https://github.com/AkiroMusic/AkiConvert/releases)
 [![CI](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml/badge.svg)](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml)

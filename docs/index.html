@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-pack="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AkiConvert — Offline audio decryption &amp; conversion</title>
+<meta name="description" content="Decrypt NCM, KWM, KGM, QMC and KGG music files and convert between standard audio formats — entirely offline, on your own machine.">
+<meta property="og:title" content="AkiConvert — Offline audio decryption &amp; conversion">
+<meta property="og:description" content="Decrypt NCM, KWM, KGM, QMC and KGG music files and convert between standard audio formats — entirely offline, on your own machine.">
+<meta property="og:url" content="https://akiromusic.github.io/AkiConvert/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="aurora-bg"></div>
+<div class="aurora-sweep"></div>
+<div class="star-field"></div>
+<div class="noise-overlay"></div>
+
+<header class="site-nav material-frosted">
+  <a class="brand" href="#"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>AkiConvert</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#details">Details</a>
+    <a href="https://github.com/AkiroMusic/AkiConvert" class="nav-keep">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-card panel-contrast material-film flow-nebula spring-in">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Desktop App · Electron + React</div>
+      <h1>Aki<span class="grad-text">Convert</span></h1>
+      <p class="tagline">Decrypt NCM, KWM, KGM, QMC and KGG music files and convert between standard audio formats — entirely offline, on your own machine.</p>
+      <div class="badge-row"><span class="badge">License <b>GPL-3.0</b></span><span class="badge">Platform <b>Windows · macOS</b></span><span class="badge">Tech <b>Electron 43 · React 18</b></span><span class="badge">Decryption <b>NCM · KWM · KGM · QMC · KGG</b></span></div>
+      <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/AkiroMusic/AkiConvert/releases/latest">Download latest</a>
+          <a class="btn btn-ghost" href="https://github.com/AkiroMusic/AkiConvert">Source code</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Features</div>
+      <h2>What it does</h2>
+      <p class="sub">A cross-platform desktop audio format converter built with Electron. AkiConvert decrypts proprietary music formats — .ncm (NetEase), .kwm/.kgm (Kuwo/Kugou), .qmc (QQ Music) and .kgg (Kugou V5) — and converts to and from MP3, FLAC, WAV, OGG, M4A, AAC, AIFF, ALAC and Opus. All decryption and conversion runs entirely offline on your local machine; FFmpeg ships inside the installer, so there is nothing to configure.</p>
+    </div>
+    <div class="feature-grid">
+          <article class="feature-card material-liquid double-bezel spring-in wide" style="animation-delay:80ms"><div class="f-icon">🔓</div><h3>Proprietary format decryption</h3><p>Decrypts .ncm (NetEase), .kwm/.kgm (Kuwo/Kugou), .qmc (QQ Music) and .kgg (Kugou V5) automatically during conversion. QMCv2 ekey and KGG key databases can be imported for key-protected files.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">🎚️</div><h3>Nine output formats</h3><p>Convert to MP3, FLAC, WAV, OGG, M4A, AAC, AIFF, ALAC and Opus, with saveable conversion presets for format, bitrate and sample rate.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">📦</div><h3>Batch processing</h3><p>Queue hundreds of files with configurable concurrency — auto or manual 1–10 — and real-time progress bars.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🏷️</div><h3>Metadata preservation</h3><p>Automatically writes title, artist, album, cover art, track number, genre and year as ID3v2 tags.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">📊</div><h3>EBU R128 loudness normalization</h3><p>Targets −23 to −6 LUFS, with presets matched to streaming platform loudness targets.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:380ms"><div class="f-icon">🎧</div><h3>Audio preview player</h3><p>Built-in player with play queue, previous/next, volume control, seek and lyrics display.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:440ms"><div class="f-icon">🧩</div><h3>Naming templates &amp; lyrics</h3><p>Flexible file names from {title}, {artist}, {album}, {track} and {year} variables; extracts embedded lyrics and embeds companion .lrc files during conversion.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:500ms"><div class="f-icon">🛡️</div><h3>Fully offline by design</h3><p>All decryption and conversion happens locally — your files never leave your machine. FFmpeg is bundled in the installer; conversion history and settings sync come standard.</p></article>
+    </div>
+  </section>
+
+  
+
+  <section class="block" id="details">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Details</div>
+      <h2>Keyboard shortcuts</h2>
+    </div>
+    <div class="detail-card material-liquid double-bezel"><table class="detail-table"><thead><tr><th>Action</th><th>Shortcut</th></tr></thead><tbody><tr><td>Paste file(s) from clipboard</td><td>Ctrl+V</td></tr><tr><td>Remove selected files</td><td>Delete</td></tr><tr><td>Select all / Deselect all</td><td>Ctrl+A (toggles)</td></tr><tr><td>Toggle fullscreen</td><td>F11</td></tr><tr><td>Play / Pause audio preview</td><td>Space</td></tr><tr><td>Close context menu</td><td>Escape</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block" id="quick-start">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Quick Start</div>
+      <h2>Get started</h2>
+    </div>
+    <div class="qs-grid">
+      <div class="qs-steps material-liquid double-bezel spring-in">
+        <ol><li><b>Download</b> the latest installer from Releases — Windows x64 (NSIS) or macOS (Universal, Intel + Apple Silicon).</li><li><b>Install and run</b> — FFmpeg is bundled, so there is nothing to configure.</li><li><b>Add files</b> — drag files or entire folders onto the drop zone, or paste from the clipboard with <code>Ctrl+V</code>.</li><li><b>Encrypted formats</b> — NCM, KWM, KGM and QMC are decrypted automatically; QMCv2 and KGG may need imported keys.</li></ol>
+      </div>
+      <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
+        <div class="code-title"><span class="dot"></span>shell — build from source</div>
+        <pre>git clone https://github.com/AkiroMusic/AkiConvert.git
+cd AkiConvert
+npm install
+
+npm run dev        # development mode (Vite HMR + Electron)
+npm run build:win  # Windows installer (NSIS)</pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="block" style="text-align:center"><p class="quote-line">“Your files never leave your machine.”</p></div>
+
+  <div class="hairline"></div>
+
+  <section class="block i18n-cn" id="中文" lang="zh-CN">
+    <div class="block-head">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>桌面应用 · Electron + React</div>
+      <h2>项目简介</h2>
+      <p class="sub">一款基于 Electron 构建的跨平台桌面音频格式转换工具。AkiConvert 解密专有音乐格式——.ncm（网易云）、.kwm/.kgm（酷我/酷狗）、.qmc（QQ 音乐）与 .kgg（酷狗 V5）——并在 MP3、FLAC、WAV、OGG、M4A、AAC、AIFF、ALAC、Opus 之间自由转换。所有解密与转换完全在本地离线完成；FFmpeg 已随安装包内置，无需任何配置。</p>
+    </div>
+    <div class="feature-grid">
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:80ms"><div class="f-icon">🔓</div><h3>专有格式解密</h3><p>转换时自动解密 .ncm（网易云）、.kwm/.kgm（酷我/酷狗）、.qmc（QQ 音乐）与 .kgg（酷狗 V5）；受密钥保护的文件可导入 QMCv2 ekey 与 KGG 密钥数据库。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">🎚️</div><h3>九种输出格式</h3><p>转换为 MP3、FLAC、WAV、OGG、M4A、AAC、AIFF、ALAC 与 Opus，转换预设（格式、比特率、采样率）可保存复用。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">📦</div><h3>批量处理</h3><p>队列容纳数百个文件，并发数可调（自动或手动 1–10），实时进度条。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🏷️</div><h3>元数据保留</h3><p>自动写入标题、艺术家、专辑、封面图、音轨号、流派与年份等 ID3v2 标签。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">📊</div><h3>EBU R128 响度标准化</h3><p>目标 −23 ~ −6 LUFS，并提供与流媒体平台响度目标匹配的预设。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:380ms"><div class="f-icon">🎧</div><h3>音频预览播放器</h3><p>内置播放器，支持播放队列、上下曲、音量控制、进度拖拽与歌词显示。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:440ms"><div class="f-icon">🧩</div><h3>命名模板与歌词</h3><p>以 {title}、{artist}、{album}、{track}、{year} 变量灵活命名文件；提取源文件内嵌歌词，并在转换时嵌入同目录 .lrc 歌词文件。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:500ms"><div class="f-icon">🛡️</div><h3>彻底离线</h3><p>所有解密与转换均在本地完成——文件永不离开你的电脑。FFmpeg 随安装包内置，转换历史与设置同步一应俱全。</p></article>
+    </div>
+    <div class="block-head" style="margin-top:var(--space-8)">
+      <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>明细</div>
+      <h2>键盘快捷键</h2>
+    </div>
+    <div class="detail-card material-liquid double-bezel"><table class="detail-table"><thead><tr><th>操作</th><th>快捷键</th></tr></thead><tbody><tr><td>从剪贴板粘贴文件</td><td>Ctrl+V</td></tr><tr><td>移除选中的文件</td><td>Delete</td></tr><tr><td>全选 / 取消全选</td><td>Ctrl+A（切换）</td></tr><tr><td>切换全屏</td><td>F11</td></tr><tr><td>播放 / 暂停音频预览</td><td>Space</td></tr><tr><td>关闭右键菜单</td><td>Escape</td></tr></tbody></table></div>
+    <div class="qs-grid" style="margin-top:var(--space-8)">
+      <div class="qs-steps material-liquid double-bezel spring-in">
+        <ol><li><b>下载</b>Releases 中的最新安装包——Windows x64（NSIS）或 macOS（通用版，Intel + Apple Silicon）。</li><li><b>安装即用</b>——FFmpeg 已内置，无需任何配置。</li><li><b>添加文件</b>——将文件或整个文件夹拖入拖放区域，或用 <code>Ctrl+V</code> 从剪贴板粘贴。</li><li><b>加密格式</b>——NCM、KWM、KGM、QMC 自动解密；QMCv2 与 KGG 可能需要导入额外密钥。</li></ol>
+      </div>
+      <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
+        <div class="code-title"><span class="dot"></span>shell — build from source</div>
+        <pre>git clone https://github.com/AkiroMusic/AkiConvert.git
+cd AkiConvert
+npm install
+
+npm run dev        # development mode (Vite HMR + Electron)
+npm run build:win  # Windows installer (NSIS)</pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="block" style="text-align:center"><p class="quote-line">“您的文件不会离开本机。”</p></div>
+
+  <footer class="site-footer">
+    <div class="footer-row material-liquid">
+      <div>
+        <a class="brand" href="#"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>AkiConvert</a>
+        <p class="footer-meta" style="margin-top:var(--space-3);max-width:340px">Decrypt NCM, KWM, KGM, QMC and KGG music files and convert between standard audio formats — entirely offline, on your own machine.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AkiroMusic/AkiConvert">Source code ↗</a>
+        <a href="https://github.com/AkiroMusic/AkiConvert/releases/latest">Releases ↗</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://akiromusic.com/">akiromusic.com ↗</a>
+        <a href="https://github.com/AkiroMusic">GitHub Profile ↗</a>
+        <a href="https://akiromusic.github.io/AkiroMusic/">All project sites ↗</a>
+      </div>
+    </div>
+    <p class="footer-meta">© 2026 Akiro · GPL-3.0 licensed. Built with the Aurora Glass design system.</p>
+  </footer>
+
+</main>
+</body>
+</html>

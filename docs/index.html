@@ -38,13 +38,17 @@
       <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>Desktop App · Electron + React</div>
       <h1>Aki<span class="grad-text">Convert</span></h1>
       <p class="tagline">Decrypt NCM, KWM, KGM, QMC and KGG music files and convert between standard audio formats — entirely offline, on your own machine.</p>
-      <div class="badge-row"><span class="badge">License <b>GPL-3.0</b></span><span class="badge">Platform <b>Windows · macOS</b></span><span class="badge">Tech <b>Electron 43 · React 18</b></span><span class="badge">Decryption <b>NCM · KWM · KGM · QMC · KGG</b></span></div>
+      <div class="badge-row"><span class="badge">License <b>GPL-3.0</b></span><span class="badge">Platform <b>Windows · macOS · Linux</b></span><span class="badge">Tech <b>Electron 43 · React 18</b></span><span class="badge">Decryption <b>NCM · KWM · KGM · QMC · KGG</b></span></div>
       <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/AkiroMusic/AkiConvert/releases/latest">Download latest</a>
           <a class="btn btn-ghost" href="https://github.com/AkiroMusic/AkiConvert">Source code</a>
       </div>
     </div>
   </section>
+
+  <div class="block" style="text-align:center;margin-top:calc(var(--space-4) * -1)">
+    <p style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius-full);border:1px solid color-mix(in srgb, var(--warning) 35%, transparent);background:color-mix(in srgb, var(--warning) 8%, transparent);color:var(--text-secondary);font-size:13px;margin:0">⚠️ <span><b>Final release v2.2.3</b> — this project is no longer maintained (no further feature or security updates). Downloads remain available; GPL-3.0 forks are welcome.</span></p>
+  </div>
 
   <section class="block" id="features">
     <div class="block-head">
@@ -81,7 +85,7 @@
     </div>
     <div class="qs-grid">
       <div class="qs-steps material-liquid double-bezel spring-in">
-        <ol><li><b>Download</b> the latest installer from Releases — Windows x64 (NSIS) or macOS (Universal, Intel + Apple Silicon).</li><li><b>Install and run</b> — FFmpeg is bundled, so there is nothing to configure.</li><li><b>Add files</b> — drag files or entire folders onto the drop zone, or paste from the clipboard with <code>Ctrl+V</code>.</li><li><b>Encrypted formats</b> — NCM, KWM, KGM and QMC are decrypted automatically; QMCv2 and KGG may need imported keys.</li></ol>
+        <ol><li><b>Download</b> the latest installer from Releases — Windows x64 (NSIS), macOS (Universal, Intel + Apple Silicon) or Linux (AppImage).</li><li><b>Install and run</b> — FFmpeg is bundled, so there is nothing to configure.</li><li><b>Add files</b> — drag files or entire folders onto the drop zone, or paste from the clipboard with <code>Ctrl+V</code>.</li><li><b>Encrypted formats</b> — NCM, KWM, KGM and QMC are decrypted automatically; QMCv2 and KGG may need imported keys.</li></ol>
       </div>
       <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
         <div class="code-title"><span class="dot"></span>shell — build from source</div>
@@ -100,6 +104,9 @@ npm run build:win  # Windows installer (NSIS)</pre>
   <div class="hairline"></div>
 
   <section class="block i18n-cn" id="中文" lang="zh-CN">
+    <div class="block" style="text-align:center;margin-top:0">
+      <p style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius-full);border:1px solid color-mix(in srgb, var(--warning) 35%, transparent);background:color-mix(in srgb, var(--warning) 8%, transparent);color:var(--text-secondary);font-size:13px;margin:0">⚠️ <span><b>最终版本 v2.2.3</b> —— 本项目已停止维护（不再提供功能或安全更新）。下载仍然可用；欢迎在 GPL-3.0 下 fork。</span></p>
+    </div>
     <div class="block-head">
       <div class="eyebrow"><span class="star"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.5 4.6 10.2 12 12-7.4 1.8-11.1 5.5-12 12-.9-6.5-4.6-10.2-12-12C7.4 10.2 11.1 6.5 12 0z"/></svg></span>桌面应用 · Electron + React</div>
       <h2>项目简介</h2>
@@ -122,7 +129,7 @@ npm run build:win  # Windows installer (NSIS)</pre>
     <div class="detail-card material-liquid double-bezel"><table class="detail-table"><thead><tr><th>操作</th><th>快捷键</th></tr></thead><tbody><tr><td>从剪贴板粘贴文件</td><td>Ctrl+V</td></tr><tr><td>移除选中的文件</td><td>Delete</td></tr><tr><td>全选 / 取消全选</td><td>Ctrl+A（切换）</td></tr><tr><td>切换全屏</td><td>F11</td></tr><tr><td>播放 / 暂停音频预览</td><td>Space</td></tr><tr><td>关闭右键菜单</td><td>Escape</td></tr></tbody></table></div>
     <div class="qs-grid" style="margin-top:var(--space-8)">
       <div class="qs-steps material-liquid double-bezel spring-in">
-        <ol><li><b>下载</b>Releases 中的最新安装包——Windows x64（NSIS）或 macOS（通用版，Intel + Apple Silicon）。</li><li><b>安装即用</b>——FFmpeg 已内置，无需任何配置。</li><li><b>添加文件</b>——将文件或整个文件夹拖入拖放区域，或用 <code>Ctrl+V</code> 从剪贴板粘贴。</li><li><b>加密格式</b>——NCM、KWM、KGM、QMC 自动解密；QMCv2 与 KGG 可能需要导入额外密钥。</li></ol>
+        <ol><li><b>下载</b>Releases 中的最新安装包——Windows x64（NSIS）、macOS（通用版，Intel + Apple Silicon）或 Linux（AppImage）。</li><li><b>安装即用</b>——FFmpeg 已内置，无需任何配置。</li><li><b>添加文件</b>——将文件或整个文件夹拖入拖放区域，或用 <code>Ctrl+V</code> 从剪贴板粘贴。</li><li><b>加密格式</b>——NCM、KWM、KGM、QMC 自动解密；QMCv2 与 KGG 可能需要导入额外密钥。</li></ol>
       </div>
       <div class="code-card panel-contrast spring-in" style="animation-delay:80ms">
         <div class="code-title"><span class="dot"></span>shell — build from source</div>

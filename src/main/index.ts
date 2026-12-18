@@ -23,6 +23,16 @@ import { existsSync } from 'fs'
 let mainWindow: BrowserWindow | null = null
 /** Cached FFmpeg availability — shared with renderer via IPC. */
 let ffmpegStatus: FfmpegStatus = { available: true, ffmpegPath: 'ffmpeg', ffprobePath: 'ffprobe' }
+/**
+ * 首次后台探测的 Promise（模块级缓存）。
+ *
+ * 竞态背景：ffmpegStatus 初值乐观 available:true，探测异步进行；而渲染
+ * 进程先 getFfmpegStatus 后订阅 statusChanged —— 若探测在订阅前完成，
+ * statusChanged 事件丢失，UI 将永远显示「可用」。
+ * 修复：ffmpeg:getStatus handler await 该 Promise 再返回，保证查询方拿到
+ * 真实探测结果；探测完成后 Promise 已定，await 直接返回缓存值，幂等。
+ */
+let initialFfmpegProbe: Promise<FfmpegStatus> | null = null
 
 function getMainWindow(): BrowserWindow | null {
   return mainWindow
@@ -105,9 +115,13 @@ app.whenReady().then(async () => {
     mainWindow.setIcon(nativeImage.createFromPath(iconPath))
   })
 
-  // FFmpeg status IPC — return cached status (updated async below)
+  // FFmpeg status IPC — await the initial probe, then return cached status
   ipcMain.handle('ffmpeg:getStatus', async (): Promise<FfmpegStatus> => {
-    return ffmpegStatus
+    // 竞态修复：此前直接返回乐观初值 available:true —— 若后台探测在渲染
+    // 进程订阅 statusChanged 之前完成，事件丢失，UI 永远显示可用。
+    // await 首次探测的 Promise 保证返回真实状态（完成后即缓存值，幂等）。
+    // 防御性兜底：探测尚未启动时（理论不可达，IPC 只会晚于此同步段）返回缓存。
+    return initialFfmpegProbe ?? ffmpegStatus
   })
 
   // Re-check FFmpeg (e.g. after user sets custom path via Select Binary)
@@ -148,6 +162,14 @@ app.whenReady().then(async () => {
     try { mainWindow.setIcon(nativeImage.createFromPath(iconPath)) } catch { /* best-effort */ }
   }
 
+  // 竞态兜底：后台探测若在渲染进程订阅 statusChanged 之前完成，广播事件
+  // 会丢失。页面加载完成后主动推送一次当前缓存状态；若此刻探测尚未完成，
+  // 探测结束时 refreshFfmpegStatus 仍会广播一次 —— 两条路径保证 UI 最终
+  // 拿到真实状态。
+  mainWindow.webContents.once('did-finish-load', () => {
+    mainWindow?.webContents.send('ffmpeg:statusChanged', ffmpegStatus)
+  })
+
   // If launched via file association (first instance on Windows),
   // check process.argv for file paths
   const startupPaths = extractFilePathsFromArgv(process.argv)
@@ -157,10 +179,10 @@ app.whenReady().then(async () => {
     })
   }
 
-  // Run FFmpeg health check in the background — does NOT block the window
-  // The renderer subscribes to 'ffmpeg:statusChanged' and will receive the
-  // result as soon as the check completes.
-  refreshFfmpegStatus()
+  // Run FFmpeg health check in the background — does NOT block the window.
+  // 返回的 Promise 缓存到模块级 initialFfmpegProbe，供 ffmpeg:getStatus
+  // await（竞态修复，见其 handler 注释）。
+  initialFfmpegProbe = refreshFfmpegStatus()
 
   // Forward maximize/unmaximize events to renderer
   mainWindow.on('maximize', () => {

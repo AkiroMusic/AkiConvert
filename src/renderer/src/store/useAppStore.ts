@@ -139,13 +139,19 @@ export const useAppStore = create<AppState>((set) => ({
   isPaused: false,
 
   addFiles: (entries) =>
-    set((state) => ({
-      files: [...state.files, ...entries],
-      stats: {
-        ...state.stats,
-        total: state.stats.total + entries.length
+    set((state) => {
+      // 按 filePath 去重：同一文件被重复拖入 / 文件关联重复打开时，
+      // 不在列表里产生重复条目（两个添加入口都经由 addFiles）。
+      const existing = new Set(state.files.map((f) => f.filePath))
+      const fresh = entries.filter((e) => !existing.has(e.filePath))
+      return {
+        files: [...state.files, ...fresh],
+        stats: {
+          ...state.stats,
+          total: state.stats.total + fresh.length
+        }
       }
-    })),
+    }),
 
   removeFile: (id) =>
     set((state) => {

@@ -18,10 +18,12 @@ vi.mock('electron', () => ({
 }))
 
 let sanitizeZipEntryName: (name: string) => string
+let dedupeZipEntryName: (name: string, used: Set<string>) => string
 
 beforeAll(async () => {
   const mod = await import('./zip')
   sanitizeZipEntryName = mod.sanitizeZipEntryName
+  dedupeZipEntryName = mod.dedupeZipEntryName
 })
 
 describe('sanitizeZipEntryName', () => {
@@ -56,5 +58,57 @@ describe('sanitizeZipEntryName', () => {
   it('falls back to a safe name when nothing remains', () => {
     expect(sanitizeZipEntryName('../../')).toBe('file')
     expect(sanitizeZipEntryName('..')).toBe('file')
+  })
+})
+
+describe('dedupeZipEntryName', () => {
+  it('returns the base name when it is unused', () => {
+    expect(dedupeZipEntryName('song.flac', new Set())).toBe('song.flac')
+  })
+
+  it('appends (2) before the extension on first conflict', () => {
+    expect(dedupeZipEntryName('song.flac', new Set(['song.flac']))).toBe('song (2).flac')
+  })
+
+  it('skips to the next free number when several names conflict', () => {
+    expect(dedupeZipEntryName('song.flac', new Set(['song.flac', 'song (2).flac']))).toBe('song (3).flac')
+  })
+
+  it('handles extensionless names', () => {
+    expect(dedupeZipEntryName('song', new Set(['song']))).toBe('song (2)')
+  })
+
+  it('treats leading-dot hidden file names as extensionless', () => {
+    expect(dedupeZipEntryName('.hidden', new Set(['.hidden']))).toBe('.hidden (2)')
+  })
+
+  it('makes a fully duplicate batch unique (two sessions, same output name)', () => {
+    const used = new Set<string>()
+    const names = ['song.flac', 'song.flac', 'song.flac'].map((n) => {
+      const entry = dedupeZipEntryName(n, used)
+      used.add(entry)
+      return entry
+    })
+    expect(names).toEqual(['song.flac', 'song (2).flac', 'song (3).flac'])
+  })
+
+  it('assembles a real ZIP where a duplicate output name keeps both entries (two sessions)', async () => {
+    // 复现 ZIP handler 的组装路径：sanitize → dedupe → zip.file → generateAsync。
+    // JSZip 对重复条目名静默替换，不加序号时两个会话的同名输出会丢失一个。
+    const JSZip = (await import('jszip')).default
+    const used = new Set<string>()
+    const names = ['song.flac', 'song.flac'].map((n) => {
+      const entry = dedupeZipEntryName(sanitizeZipEntryName(n), used)
+      used.add(entry)
+      return entry
+    })
+    const zip = new JSZip()
+    names.forEach((n, i) => zip.file(n, Buffer.from(`data-${i}`)))
+    const buf = await zip.generateAsync({ type: 'nodebuffer' })
+
+    const loaded = await JSZip.loadAsync(buf)
+    expect(Object.keys(loaded.files)).toEqual(['song.flac', 'song (2).flac'])
+    expect(await loaded.file('song.flac')!.async('string')).toBe('data-0')
+    expect(await loaded.file('song (2).flac')!.async('string')).toBe('data-1')
   })
 })

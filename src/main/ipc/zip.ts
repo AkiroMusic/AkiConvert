@@ -39,6 +39,25 @@ export function sanitizeZipEntryName(name: string): string {
   return segments.length > 0 ? segments.join('/') : 'file'
 }
 
+/**
+ * 为 ZIP 条目名消重：与已用条目名冲突时，在扩展名前追加 ' (2)'、' (3)' …
+ * （与 convert.ts 重复文件重命名规则风格一致）。
+ * JSZip 对重复条目名是静默替换——两个会话产出同名文件时，先打包的文件
+ * 会丢失，因此写入前必须保证条目名唯一。
+ * `used` 由调用方在循环外创建、循环内随写入逐步 add。
+ */
+export function dedupeZipEntryName(baseName: string, used: Set<string>): string {
+  if (!used.has(baseName)) return baseName
+  const dot = baseName.lastIndexOf('.')
+  // dot === 0 的情况是 '.hidden' 这类隐藏文件名：视为无扩展名，序号加在末尾
+  const stem = dot > 0 ? baseName.slice(0, dot) : baseName
+  const ext = dot > 0 ? baseName.slice(dot) : ''
+  for (let n = 2; ; n++) {
+    const candidate = `${stem} (${n})${ext}`
+    if (!used.has(candidate)) return candidate
+  }
+}
+
 export function registerZipHandlers(): void {
   ipcMain.handle(
     'convert:downloadAsZip',
@@ -85,11 +104,16 @@ export function registerZipHandlers(): void {
 
         const zip = new JSZip()
 
+        // 条目名唯一化：sanitize 后可能与前序条目同名（两个会话的同名
+        // 输出），冲突时追加序号，避免 JSZip 同名静默覆盖。
+        const used = new Set<string>()
         for (let i = 0; i < filePaths.length; i++) {
           const filePath = filePaths[i]
           const fileName = fileNames[i] || `file_${i}${extname(filePath)}`
+          const entryName = dedupeZipEntryName(sanitizeZipEntryName(fileName), used)
+          used.add(entryName)
           const data = await readFile(filePath)
-          zip.file(sanitizeZipEntryName(fileName), data)
+          zip.file(entryName, data)
         }
 
         const zipBuffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 6 } })

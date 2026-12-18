@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest'
-import { useAppStore, AppSettings } from './useAppStore'
+import { useAppStore, AppSettings, FileEntry } from './useAppStore'
 
 // Snapshot the pristine store once, then restore it before each test so
 // mutations never leak between cases.
@@ -45,5 +45,34 @@ describe('applyPersistedSettings', () => {
     const state = useAppStore.getState()
     expect(state.outputDir).toBeNull()
     expect(state.settings.outputDir).toBe('')
+  })
+})
+
+describe('addFiles', () => {
+  const entry = (filePath: string): FileEntry => ({
+    id: filePath,
+    filePath,
+    fileName: filePath.replace(/^.*[\\/]/, ''),
+    fileSize: 0,
+    status: 'pending',
+    progress: 0
+  })
+
+  it('adds new files and counts them in stats.total', () => {
+    useAppStore.getState().addFiles([entry('C:\\m\\a.flac'), entry('C:\\m\\b.flac')])
+
+    const state = useAppStore.getState()
+    expect(state.files.map((f) => f.filePath)).toEqual(['C:\\m\\a.flac', 'C:\\m\\b.flac'])
+    expect(state.stats.total).toBe(2)
+  })
+
+  it('dedupes by filePath — re-adding the same file must not create a duplicate row', () => {
+    useAppStore.getState().addFiles([entry('C:\\m\\a.flac')])
+    useAppStore.getState().addFiles([entry('C:\\m\\a.flac'), entry('C:\\m\\b.flac')])
+
+    const state = useAppStore.getState()
+    expect(state.files.map((f) => f.filePath)).toEqual(['C:\\m\\a.flac', 'C:\\m\\b.flac'])
+    // total 只统计实际新增的条目（1），而不是本次调用传入的数量（2）
+    expect(state.stats.total).toBe(2)
   })
 })

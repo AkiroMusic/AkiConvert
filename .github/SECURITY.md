@@ -2,7 +2,8 @@
 
 ## Supported Versions
 
-AkiConvert has reached its **final release**. No further security updates
+AkiConvert has reached its **final release** (v2.2.3, released 2026-12-19).
+No further security updates
 will be published by the original author.
 
 | Version | Supported          |

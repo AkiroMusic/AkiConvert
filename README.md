@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiConvert)](https://github.com/AkiroMusic/AkiConvert/releases)
 [![CI](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml/badge.svg)](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml)
 
-> ⚠️ **Status**: Final release v2.2.3. This project is no longer maintained — no further feature or security updates. Downloads remain available; forks under GPL-3.0 are welcome.
+> ⚠️ **Status**: Final release v2.2.3 (2026-12-19). This project is no longer maintained — no further feature or security updates. Downloads remain available; forks under GPL-3.0 are welcome.
 
 A cross-platform desktop audio format converter built with Electron. Decrypts proprietary music formats (NCM, KWM, KGM, QMC, KGG) and converts between standard audio formats — all processing is done **entirely offline** on your local machine.
 
@@ -158,7 +158,7 @@ Copyright © 2026 [Akiro](https://akiromusic.com) (AkiroMusic). Licensed under [
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiConvert)](https://github.com/AkiroMusic/AkiConvert/releases)
 [![CI](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml/badge.svg)](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml)
 
-> ⚠️ **状态**：最终版本 v2.2.3。本项目已停止维护——不再提供功能或安全更新。下载仍然可用；欢迎在 GPL-3.0 下 fork。
+> ⚠️ **状态**：最终版本 v2.2.3（2026-12-19）。本项目已停止维护——不再提供功能或安全更新。下载仍然可用；欢迎在 GPL-3.0 下 fork。
 
 一款基于 Electron 构建的跨平台桌面音频格式转换工具。解密专有音乐格式（NCM、KWM、KGM、QMC、KGG），并在标准音频格式之间进行转换——**所有处理完全在本地离线完成**。
 

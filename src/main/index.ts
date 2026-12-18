@@ -206,9 +206,11 @@ app.on('open-file', (event, filePath) => {
 })
 
 app.on('window-all-closed', () => {
-  // macOS convention: app stays open when all windows close
-  // Windows convention: app quits when all windows close
-  if (process.platform === 'win32') {
+  // macOS convention: app stays open when all windows close (re-opened
+  // via the 'activate' handler above). All other platforms — Windows and
+  // Linux — follow the convention of quitting; a Linux build that stayed
+  // alive here would linger as a headless zombie process with no windows.
+  if (process.platform !== 'darwin') {
     app.quit()
   }
 })

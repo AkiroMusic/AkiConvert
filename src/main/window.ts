@@ -41,6 +41,19 @@ export function createWindow(): BrowserWindow {
     return { action: 'deny' }
   })
 
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    // setWindowOpenHandler 的另一半防护：不带 target=_blank 的外部链接
+    // （如页脚 mailto:）不触发新窗口事件，而是尝试在主框架内导航 ——
+    // mailto: 这类 unknown scheme 会被 Electron 直接拒绝，链接因此失效。
+    // 这里统一 preventDefault 阻止主框架实际导航，白名单协议（http/https/
+    // mailto，见 url-safety.ts）转交系统处理，其余一律不放行。应用自身是
+    // SPA 无内部导航流程；reload/loadURL 等程序化导航不会触发本事件。
+    event.preventDefault()
+    if (isSafeExternalUrl(url)) {
+      shell.openExternal(url)
+    }
+  })
+
   if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
     mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {

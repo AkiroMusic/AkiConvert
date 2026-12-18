@@ -18,7 +18,7 @@ import { renderFilenameTemplate, deriveMetadataFromFilename } from "../../core/t
 import { run, runFfmpeg, FfmpegOptions, extractLyrics } from "../ffmpeg"
 import { historyStore } from "./history"
 import { settingsStore } from "./settings"
-import { classifySourceExt, OUTPUT_FORMATS } from '../../core/supportedFormats'
+import { classifySourceExt, SOURCE_PASSTHROUGH_FORMATS } from '../../core/supportedFormats'
 import { loadKeysMap } from '../kggKeys'
 import { memoryKeyProvider } from '../../core/decoders/kgg'
 
@@ -36,11 +36,13 @@ interface PendingConversion {
 const pendingConversions = new Map<string, PendingConversion>()
 
 // 输出格式白名单：与 ffmpeg.ts 的 FfmpegOptions["format"] 保持一致，
-// 并收敛到 supportedFormats.ts 的 OUTPUT_FORMATS（单一事实源）。
+// 并收敛到 supportedFormats.ts 的 SOURCE_PASSTHROUGH_FORMATS（单一事实源
+// —— 在 OUTPUT_FORMATS 基础上额外允许 ape/wma 作为 source 透传目标）。
 // 渲染进程传入的 outputFormat 在运行时必须落在白名单内，防止通过
 // 格式字符串（如 `../x`、`/tmp/x`）构成路径穿越。`source` 表示保持
-// 源格式，会被替换为源格式后再次校验。
-const ALLOWED_OUTPUT_FORMATS = new Set<string>(["source", ...OUTPUT_FORMATS])
+// 源格式，会被替换为源格式后再次校验。注意：settings.ts 的 outputFormat
+// 校验器仍引用 OUTPUT_FORMATS —— ape/wma 不能被选为转码目标格式。
+const ALLOWED_OUTPUT_FORMATS = new Set<string>(["source", ...SOURCE_PASSTHROUGH_FORMATS])
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -240,7 +242,13 @@ export function registerConvertHandlers(getMainWindow: () => BrowserWindow | nul
         // （可被恶意 settings.json 注入），必须确认其落在合法格式集合内，
         // 防止 `../x`、`/tmp/x` 等含路径分隔符的字符串越界写出。
         if (!ALLOWED_OUTPUT_FORMATS.has(effectiveFormat)) {
-          return { success: false, errorKey: "error.invalidFormat", errorMessage: `Unsupported output format: ${outputFormat}` }
+          // outputFormat='source' 时报错只显示 'source' 会误导（看不出真正
+          // 被拒绝的格式），因此同时报告解析后的 effectiveFormat。
+          return {
+            success: false,
+            errorKey: "error.invalidFormat",
+            errorMessage: `Unsupported output format: ${outputFormat} (resolved to source format: ${effectiveFormat})`
+          }
         }
 
         // --- Generate output filename ---
@@ -378,6 +386,11 @@ export function registerConvertHandlers(getMainWindow: () => BrowserWindow | nul
               audio
             )
             await writeFile(outputPath, Buffer.from(audioWithTags))
+          } else if (sourceFormat === "ape") {
+            // APE 透传守卫：内置 ffmpeg 6.1.1 无 APE muxer/encoder
+            // （`ffmpeg -muxers`/`-encoders` 均查不到 ape），带元数据重封装
+            // 必失败，因此跳过下方 remux 路径，直接原始字节写出（元数据丢弃）。
+            await writeFile(outputPath, Buffer.from(audio))
           } else if (coverImage || Object.keys(ffmpegMetadata).length > 0 || companionLyrics) {
             // For non-MP3 formats (FLAC, OGG, etc.) with metadata: use FFmpeg to remux
             // with metadata without re-encoding (-c copy).

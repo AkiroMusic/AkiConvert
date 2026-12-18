@@ -12,6 +12,7 @@ import {
   ENCRYPTED_EXTS,
   PLAIN_AUDIO_EXTS,
   OUTPUT_FORMATS,
+  SOURCE_PASSTHROUGH_FORMATS,
   classifySourceExt,
   getAllSupportedExts,
   isEncryptedExt,
@@ -75,6 +76,31 @@ describe('OUTPUT_FORMATS', () => {
 
   it('should not include the "source" sentinel', () => {
     expect(OUTPUT_FORMATS).not.toContain('source')
+  })
+})
+
+describe('SOURCE_PASSTHROUGH_FORMATS', () => {
+  it('should extend OUTPUT_FORMATS with exactly ape and wma (source passthrough whitelist)', () => {
+    expect(SOURCE_PASSTHROUGH_FORMATS).toEqual([...OUTPUT_FORMATS, 'ape', 'wma'])
+  })
+
+  it('should leave OUTPUT_FORMATS untouched — ape/wma must not enter the UI target format list', () => {
+    expect(OUTPUT_FORMATS).not.toContain('ape')
+    expect(OUTPUT_FORMATS).not.toContain('wma')
+  })
+
+  it('should only passthrough formats that are supported plain inputs', () => {
+    for (const f of SOURCE_PASSTHROUGH_FORMATS) {
+      expect(isPlainAudioExt('.' + f)).toBe(true)
+    }
+  })
+
+  it('should be traversal-safe like OUTPUT_FORMATS (no duplicates, separators or dots)', () => {
+    expect(new Set(SOURCE_PASSTHROUGH_FORMATS).size).toBe(SOURCE_PASSTHROUGH_FORMATS.length)
+    for (const f of SOURCE_PASSTHROUGH_FORMATS) {
+      expect(f).not.toMatch(/[\\/]/)
+      expect(f).not.toContain('.')
+    }
   })
 })
 

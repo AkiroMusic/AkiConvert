@@ -41,6 +41,17 @@ export const OUTPUT_FORMATS: string[] = [
 ]
 
 /**
+ * 源透传输出格式：OUTPUT_FORMATS 之外额外允许的 ape/wma。
+ *
+ * .ape/.wma 已是受支持输入（见 PLAIN_AUDIO_EXTS），当 outputFormat ===
+ * 'source' 时可"同格式透传"输出，因此仅允许出现在 convert.ts 的运行时
+ * 输出白名单中。它们不能作为转码目标格式（内置 ffmpeg 无 APE encoder，
+ * 无法转码为 APE），故不进 UI 目标格式列表 —— settings.ts 的 outputFormat
+ * 校验器仍引用 OUTPUT_FORMATS，两者语义不同，勿混用。
+ */
+export const SOURCE_PASSTHROUGH_FORMATS: string[] = [...OUTPUT_FORMATS, 'ape', 'wma']
+
+/**
  * 获取全部受支持的扩展名（加密 + 普通），去重后按字典序排序。
  * 注意：不使用 Set/迭代器，保证在 web tsconfig 的 ES5 target 下也可编译。
  */

@@ -19,12 +19,9 @@
   --text-secondary: #8C97AC;
   --text-tertiary: #5A6478;
   --text-on-contrast: #EEF2F8;
-  --text-on-contrast-secondary: rgba(238, 242, 248, 0.62);
 
   --accent: #6D82FF;
   --accent-hover: #8A9BFF;
-  --accent-secondary: #2CC5E0;
-  --accent-tertiary: #F0A0D8;
   --success: #4FAE8A;
   --error: #D9695F;
   --warning: #E8A33D;
@@ -41,7 +38,6 @@
   --aurora-4: 10%;
 
   /* ---- Elevation shadows (soft, tinted) ---- */
-  --shadow-1: 0 1px 2px rgba(4, 6, 12, 0.4), 0 2px 8px rgba(4, 6, 12, 0.18);
   --shadow-2: 0 2px 6px rgba(4, 6, 12, 0.4), 0 8px 24px rgba(4, 6, 12, 0.28);
   --shadow-3: 0 4px 12px rgba(4, 6, 12, 0.45), 0 16px 48px rgba(4, 6, 12, 0.38);
   --shadow-accent: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
@@ -49,12 +45,9 @@
 
   /* ---- Glow（坡道取色，全主题通用）---- */
   --glow-sm: 0 0 18px color-mix(in srgb, var(--grad-a) 22%, transparent);
-  --glow-md: 0 0 24px color-mix(in srgb, var(--grad-a) 25%, transparent),
-             0 0 64px color-mix(in srgb, var(--grad-b) 14%, transparent);
 
   /* ---- Material: Frosted（结构层，唯一的真 backdrop，预算 ≤3/屏）---- */
   --glass-bg: rgba(21, 28, 44, 0.62);
-  --glass-bg-strong: rgba(21, 28, 44, 0.82);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 16px;
 
@@ -79,14 +72,12 @@
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-12: 48px;
 
   /* ---- Motion ---- */
   --ease-default: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-hover: 150ms;
-  --duration-panel: 220ms;
   --duration-spring: 320ms;
 
   /* ---- Typography ---- */
@@ -216,15 +207,6 @@ body {
   backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
 }
 
-/* Film：极光渐变膜，点缀层，每屏 ≤1 处 */
-.material-film {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--grad-a) 10%, var(--surface-1)) 0%,
-    color-mix(in srgb, var(--grad-b) 7%, var(--surface-1)) 55%,
-    color-mix(in srgb, var(--grad-c) 9%, var(--surface-1)) 100%);
-}
-
 /* ===== Flow borders（流光边框：shimmer ≤2 / nebula ≤1 / neon ≤3 每屏）==== */
 
 @property --flow-angle {
@@ -266,23 +248,6 @@ body {
   pointer-events: none;
 }
 
-.flow-neon { position: relative; border: 1px solid transparent; box-shadow: var(--glow-sm); }
-.flow-neon::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-  background: conic-gradient(
-    from 210deg,
-    transparent 0deg,
-    color-mix(in srgb, var(--grad-a) 80%, white) 40deg,
-    color-mix(in srgb, var(--grad-c) 85%, white) 90deg,
-    transparent 150deg,
-    transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
 /* ===== Card shell: double bezel + liquid glass + spring hover lift ===== */
 
 .double-bezel {
@@ -306,16 +271,6 @@ body {
   border-color: var(--accent);
   box-shadow: var(--shadow-accent), inset 0 1px 0 var(--specular);
   transform: translateY(-1px);
-}
-
-/* ===== Contrast panel（对比卡，浅色主题的视觉锚点）===== */
-
-.panel-contrast {
-  background: var(--surface-contrast);
-  color: var(--text-on-contrast);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-3);
 }
 
 /* ===== 主 CTA 胶囊（全 app 唯一等级，配 .flow-shimmer 使用）===== */
@@ -534,21 +489,6 @@ body {
   background: var(--text-tertiary);
 }
 
-/* ===== Utilities ===== */
-
-.text-eyebrow {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
-}
-
 /* ===== Themes — 可选配色包（Dark 主包在 :root）===== */
 
 /* ===== Amber — Amber Afterglow 琥珀霞光（暗色）===== */
@@ -562,12 +502,9 @@ body {
   --text-secondary: #A89688;
   --text-tertiary: #6E5F52;
   --text-on-contrast: #F5EDE4;
-  --text-on-contrast-secondary: rgba(245, 237, 228, 0.62);
 
   --accent: #E58A5A;
   --accent-hover: #F0A276;
-  --accent-secondary: #F2C28F;
-  --accent-tertiary: #D98E9C;
   --success: #58A873;
   --error: #E06552;
   --warning: #E8A33D;
@@ -580,11 +517,9 @@ body {
   --aurora-3: 12%;
   --aurora-4: 9%;
 
-  --shadow-1: 0 1px 2px rgba(16, 8, 5, 0.4), 0 2px 8px rgba(16, 8, 5, 0.2);
   --shadow-2: 0 2px 6px rgba(16, 8, 5, 0.4), 0 10px 28px rgba(16, 8, 5, 0.28);
   --shadow-3: 0 4px 12px rgba(16, 8, 5, 0.45), 0 20px 56px rgba(16, 8, 5, 0.36);
   --glass-bg: rgba(38, 25, 22, 0.62);
-  --glass-bg-strong: rgba(38, 25, 22, 0.82);
   --glass-border: rgba(255, 255, 255, 0.08);
   --liquid-bg: rgba(38, 25, 22, 0.6);
   --liquid-border: rgba(255, 255, 255, 0.09);
@@ -601,12 +536,9 @@ body {
   --text-secondary: #6B7268;
   --text-tertiary: #98A69A;
   --text-on-contrast: #E8F0E5;
-  --text-on-contrast-secondary: rgba(232, 240, 229, 0.64);
 
   --accent: #3D624C;
   --accent-hover: #32513F;
-  --accent-secondary: #8FA89A;
-  --accent-tertiary: #D9A38E;
   --success: #4E8F68;
   --error: #C4584E;
   --warning: #C08A3D;
@@ -619,11 +551,9 @@ body {
   --aurora-3: 6%;
   --aurora-4: 4%;
 
-  --shadow-1: 0 1px 2px rgba(47, 58, 50, 0.06), 0 2px 8px rgba(47, 58, 50, 0.05);
   --shadow-2: 0 2px 6px rgba(47, 58, 50, 0.07), 0 10px 28px rgba(47, 58, 50, 0.09);
   --shadow-3: 0 4px 12px rgba(47, 58, 50, 0.08), 0 20px 56px rgba(47, 58, 50, 0.12);
   --glass-bg: rgba(244, 248, 240, 0.68);
-  --glass-bg-strong: rgba(244, 248, 240, 0.88);
   --glass-border: rgba(47, 74, 58, 0.08);
   --liquid-bg: rgba(255, 255, 255, 0.55);
   --liquid-border: rgba(255, 255, 255, 0.65);
@@ -643,12 +573,9 @@ body {
   --text-secondary: #8A7A8C;
   --text-tertiary: #B4A6B6;
   --text-on-contrast: #F7EFF4;
-  --text-on-contrast-secondary: rgba(247, 239, 244, 0.64);
 
   --accent: #B27A94;
   --accent-hover: #9C6580;
-  --accent-secondary: #9B86BE;
-  --accent-tertiary: #7E9CC0;
   --success: #5A9E7A;
   --error: #C45868;
   --warning: #C08A3D;
@@ -661,11 +588,9 @@ body {
   --aurora-3: 7%;
   --aurora-4: 5%;
 
-  --shadow-1: 0 1px 2px rgba(58, 42, 52, 0.06), 0 2px 8px rgba(58, 42, 52, 0.05);
   --shadow-2: 0 2px 6px rgba(58, 42, 52, 0.07), 0 10px 28px rgba(58, 42, 52, 0.09);
   --shadow-3: 0 4px 12px rgba(58, 42, 52, 0.08), 0 20px 56px rgba(58, 42, 52, 0.12);
   --glass-bg: rgba(250, 245, 248, 0.68);
-  --glass-bg-strong: rgba(250, 245, 248, 0.88);
   --glass-border: rgba(58, 42, 52, 0.08);
   --liquid-bg: rgba(255, 255, 255, 0.55);
   --liquid-border: rgba(255, 255, 255, 0.65);
@@ -682,7 +607,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .flow-shimmer::before, .flow-shimmer::after,
-  .flow-nebula::before, .flow-nebula::after { animation: none; }
+  .flow-shimmer::before, .flow-shimmer::after { animation: none; }
   .aurora-sweep { animation: none; }
 }

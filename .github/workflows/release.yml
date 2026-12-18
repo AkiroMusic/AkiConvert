@@ -106,5 +106,4 @@ jobs:
             *.dmg
             *.AppImage
             *.blockmap
-            *.yml
           generate_release_notes: true

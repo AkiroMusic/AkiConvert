@@ -256,8 +256,9 @@ describe('run (high-level conversion)', () => {
     // Deterministically wait until run() has resumed past probeDuration and
     // runFfmpeg has spawned its process (and registered the close listener).
     // A bare process.nextTick was once enough but is fragile across vitest
-    // versions — vi.waitFor makes the ordering explicit.
-    await vi.waitFor(() => expect(spawn).toHaveBeenCalledTimes(2))
+    // versions — vi.waitFor makes the ordering explicit. Default 1s timeout
+    // flaked under load (parallel vitest process); fixed 5s window + 50ms poll.
+    await vi.waitFor(() => expect(spawn).toHaveBeenCalledTimes(2), { timeout: 5000, interval: 50 })
     ffmpegProc.emit('close', 0)
     return promise
   }
@@ -276,7 +277,7 @@ describe('run (high-level conversion)', () => {
     probeProc.emit('close', 0)
 
     // Wait for run() to resume and call runFfmpeg before emitting
-    await vi.waitFor(() => expect(spawn).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(spawn).toHaveBeenCalledTimes(2), { timeout: 5000, interval: 50 })
 
     // Complete ffmpeg conversion
     ffmpegProc.emit('close', 0)
@@ -284,7 +285,7 @@ describe('run (high-level conversion)', () => {
     const result = await promise
     expect(result.outputPath).toBe('/output/test.flac')
     expect(spawn).toHaveBeenCalledTimes(2)
-  })
+  }, 10_000)
 
   it('should reject on ffmpeg conversion failure', async () => {
     const probeProc = createMockProcess()

@@ -1,9 +1,21 @@
 {
   "name": "akiconvert",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "AkiConvert - Multi-format audio conversion tool",
   "main": "./out/main/index.js",
   "author": "Akiro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkiroMusic/AkiConvert.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AkiroMusic/AkiConvert/issues"
+  },
+  "homepage": "https://akiromusic.github.io/AkiConvert/",
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
   "license": "GPL-3.0-only",
   "copyright": "Copyright (c) 2026 Akiro",
   "allowScripts": {

@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions / Discussions
+    url: https://github.com/AkiroMusic/AkiConvert/discussions
+    about: >
+      This project is no longer maintained. For general questions about the
+      final release, please use Discussions instead of issues.

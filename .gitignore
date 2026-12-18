@@ -30,6 +30,9 @@ release/
 !.github/
 !.github/workflows/
 !.github/workflows/*.yml
+# GitHub issue 模板配置同样属于仓库元数据（Fork / Continuation 收官模板）
+!.github/ISSUE_TEMPLATE/
+!.github/ISSUE_TEMPLATE/*.yml
 
 # Electron
 *.asar

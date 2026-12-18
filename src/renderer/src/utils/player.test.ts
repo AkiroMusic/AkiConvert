@@ -62,4 +62,17 @@ describe('toFileUrl', () => {
       'file:///C:/Users/me/Music/a%20b/c%23d.flac'
     )
   })
+
+  it('percent-encodes a literal % ("100% Off") so the audio element decodes it back correctly', () => {
+    // encodeURI 自带 % → %25：编码结果经 decode 还原为原文件名
+    expect(toFileUrl('C:\\Music\\100% Off.flac')).toBe('file:///C:/Music/100%25%20Off.flac')
+    expect(decodeURIComponent(toFileUrl('C:\\Music\\100% Off.flac'))).toBe(
+      'file:///C:/Music/100% Off.flac'
+    )
+  })
+
+  it('keeps a literal "%20" filename distinct from a space ("%20" must not decode to space)', () => {
+    expect(toFileUrl('C:\\Music\\a%20b.flac')).toBe('file:///C:/Music/a%2520b.flac')
+    expect(decodeURIComponent(toFileUrl('C:\\Music\\a%20b.flac'))).toBe('file:///C:/Music/a%20b.flac')
+  })
 })

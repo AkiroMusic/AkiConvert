@@ -90,9 +90,6 @@ const akiConvertAPI = {
   revealInFolder: (filePath: string): Promise<void> =>
     ipcRenderer.invoke('fs:revealInFolder', filePath),
 
-  openFile: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke('fs:openFile', filePath),
-
   selectFfmpegBinary: (): Promise<string | null> =>
     ipcRenderer.invoke('dialog:selectFfmpegBinary'),
 

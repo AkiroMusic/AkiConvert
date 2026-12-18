@@ -67,7 +67,6 @@ interface AkiConvertAPI {
   getKggKeyCount(): Promise<number>
   downloadAsZip(payload: { filePaths: string[]; fileNames: string[] }): Promise<{ success: boolean; outputPath?: string; error?: string }>
   revealInFolder(filePath: string): Promise<void>
-  openFile(filePath: string): Promise<void>
   selectFfmpegBinary(): Promise<string | null>
   getSettings(): Promise<AppSettings>
   setSettings(patch: Record<string, unknown>): Promise<void>

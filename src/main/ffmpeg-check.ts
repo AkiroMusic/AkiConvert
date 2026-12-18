@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * FFmpeg bundled binary check.
  * Simply verifies that the bundled ffmpeg/ffprobe exist and are runnable.

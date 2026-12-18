@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 // 外部 URL 协议白名单：仅允许 https / http / mailto，

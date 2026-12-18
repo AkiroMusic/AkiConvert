@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * 星尘层（§8 可选层）——右下角一组 Aki 四角星芒星座（§13.1），
  * 极淡呼吸（opacity 0.05–0.16），纯氛围装饰，不承载信息。

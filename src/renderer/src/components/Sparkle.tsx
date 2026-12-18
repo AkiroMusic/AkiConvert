@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Aki Signature 四角星芒（§13.1/§13.4）——唯一的 fill 型装饰元素。
  * 星芒出现必须带 .star-bloom 绽放动画；每屏 ≤ 3 颗。

@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Cross-process shared type definitions (main process <-> preload <-> renderer).
  * Single source of truth for the settings / preset / history shapes that

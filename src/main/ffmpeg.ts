@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * FFmpeg subprocess wrapper with progress parsing, cancellation support,
  * and professional-grade audio encoding parameters.

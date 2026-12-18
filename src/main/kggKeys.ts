@@ -1,6 +1,7 @@
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * KGG key management — loading/saving key files, importing from KuGou
  * KGMusicV3.db (encrypted SQLite), and auto-scanning known installation

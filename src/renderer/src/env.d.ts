@@ -2,7 +2,8 @@
 
 /**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 // Make this file a module so `declare global` below is honored.

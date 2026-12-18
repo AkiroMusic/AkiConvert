@@ -1,6 +1,7 @@
 ﻿/**
  * AkiConvert
- * Copyright (c) 2026 Akiro. All rights reserved.
+ * Copyright (c) 2026 Akiro
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * QMC (QQ Music) decoder — QMCv1 (static mask) + QMCv2 (TEA + RC4/Map cipher).
  */

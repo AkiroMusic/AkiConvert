@@ -5,6 +5,8 @@
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiConvert)](https://github.com/AkiroMusic/AkiConvert/releases)
 [![CI](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml/badge.svg)](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml)
 
+> ⚠️ **Status**: Final release v2.2.3. This project is no longer maintained — no further feature or security updates. Downloads remain available; forks under GPL-3.0 are welcome.
+
 A cross-platform desktop audio format converter built with Electron. Decrypts proprietary music formats (NCM, KWM, KGM, QMC, KGG) and converts between standard audio formats — all processing is done **entirely offline** on your local machine.
 
 > **Developer**: [Akiro](https://akiromusic.com) (AkiroMusic) · Contact: [akiromusic@qq.com](mailto:akiromusic@qq.com)
@@ -41,7 +43,10 @@ Grab the latest installer from the [Releases](https://github.com/AkiroMusic/AkiC
 | Platform | Architecture | File |
 |----------|-------------|------|
 | Windows | x64 | `AkiConvert-Setup-*.exe` |
-| macOS | Universal (Intel + Apple Silicon) | `AkiConvert-*.dmg` |
+| macOS | Universal (Intel + Apple Silicon) | `AkiConvert-*.dmg` — unsigned; on first launch right-click → Open to bypass Gatekeeper |
+| Linux | x64 | `AkiConvert-*.AppImage` |
+
+The app has **no auto-update** (electron-updater is not integrated) — to upgrade, download the new release manually from the [Releases](https://github.com/AkiroMusic/AkiConvert/releases) page.
 
 ---
 
@@ -132,7 +137,7 @@ src/
 │   ├── ncmDecrypt.ts   # NetEase Cloud Music (.ncm) decryption
 │   ├── id3Writer.ts    # ID3v2 tag writer
 │   ├── template.ts     # File name template engine
-│   ├── types.ts        # Shared type definitions
+│   ├── decoders/types.ts # Shared type definitions
 │   └── supportedFormats.ts # Format support matrix
 └── preload/            # Electron preload scripts
 ```
@@ -143,7 +148,7 @@ src/
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
-Copyright © 2026 [Akiro](https://akiromusic.com) (AkiroMusic). All rights reserved.
+Copyright © 2026 [Akiro](https://akiromusic.com) (AkiroMusic). Licensed under [GPL-3.0-only](LICENSE).
 
 ---
 
@@ -152,6 +157,8 @@ Copyright © 2026 [Akiro](https://akiromusic.com) (AkiroMusic). All rights reser
 [![License](https://img.shields.io/github/license/AkiroMusic/AkiConvert?label=License)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/AkiroMusic/AkiConvert)](https://github.com/AkiroMusic/AkiConvert/releases)
 [![CI](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml/badge.svg)](https://github.com/AkiroMusic/AkiConvert/actions/workflows/ci.yml)
+
+> ⚠️ **状态**：最终版本 v2.2.3。本项目已停止维护——不再提供功能或安全更新。下载仍然可用；欢迎在 GPL-3.0 下 fork。
 
 一款基于 Electron 构建的跨平台桌面音频格式转换工具。解密专有音乐格式（NCM、KWM、KGM、QMC、KGG），并在标准音频格式之间进行转换——**所有处理完全在本地离线完成**。
 
@@ -189,7 +196,10 @@ Copyright © 2026 [Akiro](https://akiromusic.com) (AkiroMusic). All rights reser
 | 平台 | 架构 | 文件 |
 |------|------|------|
 | Windows | x64 | `AkiConvert-Setup-*.exe` |
-| macOS | 通用（Intel + Apple Silicon） | `AkiConvert-*.dmg` |
+| macOS | 通用（Intel + Apple Silicon） | `AkiConvert-*.dmg` —— 未签名；首次打开需右键 → 打开以绕过 Gatekeeper |
+| Linux | x64 | `AkiConvert-*.AppImage` |
+
+应用**无自动更新**（未集成 electron-updater），升级请从 [Releases 页面](https://github.com/AkiroMusic/AkiConvert/releases) 手动下载新版本。
 
 ---
 
@@ -280,7 +290,7 @@ src/
 │   ├── ncmDecrypt.ts   # 网易云音乐（.ncm）解密
 │   ├── id3Writer.ts    # ID3v2 标签写入器
 │   ├── template.ts     # 文件名模板引擎
-│   ├── types.ts        # 共享类型定义
+│   ├── decoders/types.ts # 共享类型定义
 │   └── supportedFormats.ts # 格式支持矩阵
 └── preload/            # Electron preload 脚本
 ```
@@ -291,4 +301,4 @@ src/
 
 本项目基于 [GNU 通用公共许可证 v3.0](LICENSE) 授权发布。
 
-版权所有 © 2026 [Akiro](https://akiromusic.com)（AkiroMusic）。保留所有权利。
+版权所有 © 2026 [Akiro](https://akiromusic.com)（AkiroMusic），依据 [GPL-3.0-only](LICENSE) 授权。

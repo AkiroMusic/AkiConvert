@@ -118,6 +118,14 @@ describe('sanitizePatch — per-key validators', () => {
     expect(sanitizePatch({ loudnormTarget: -14 })).toEqual({ loudnormTarget: -14 })
   })
 
+  it('should accept loudnormTarget within -23..-6 LUFS (matches UI slider range)', () => {
+    expect(sanitizePatch({ loudnormTarget: -6 })).toEqual({ loudnormTarget: -6 })
+    expect(sanitizePatch({ loudnormTarget: -23 })).toEqual({ loudnormTarget: -23 })
+    // 越界值必须被拒绝（旧上限 -9 时 -6 会被静默丢弃，导致 UI 拖到 -6 后重启跳回旧值）
+    expect(sanitizePatch({ loudnormTarget: -5 })).toEqual({})
+    expect(sanitizePatch({ loudnormTarget: -24 })).toEqual({})
+  })
+
   it('should accept only booleans for languageSet', () => {
     expect(sanitizePatch({ languageSet: true })).toEqual({ languageSet: true })
     expect(sanitizePatch({ languageSet: false })).toEqual({ languageSet: false })

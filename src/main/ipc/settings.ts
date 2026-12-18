@@ -132,7 +132,7 @@ const VALIDATORS: Partial<Record<keyof AppSettings, (v: unknown) => boolean>> = 
     ),
   embedCompanionLyrics: (v) => typeof v === 'boolean',
   loudnormEnabled: (v) => typeof v === 'boolean',
-  loudnormTarget: (v) => typeof v === 'number' && v >= -23 && v <= -9,
+  loudnormTarget: (v) => typeof v === 'number' && v >= -23 && v <= -6,
   qmcEkey: (v) => typeof v === 'string' && v.length <= 4096,
   kggKeyImportPath: (v) => typeof v === 'string' && v.length <= 4096,
 }

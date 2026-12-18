@@ -48,7 +48,7 @@ export interface FfmpegOptions {
   lyrics?: string
   /** Apply EBU R128 loudness normalization */
   loudnormEnabled?: boolean
-  /** Target loudness in LUFS (-23 to -9, default -14) */
+  /** Target loudness in LUFS (-23 to -6, default -14) */
   loudnormTarget?: number
 }
 

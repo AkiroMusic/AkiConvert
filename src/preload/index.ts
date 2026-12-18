@@ -180,8 +180,8 @@ const akiConvertAPI = {
   setWindowTitle: (title: string): Promise<void> =>
     ipcRenderer.invoke('window:setTitle', title),
 
-  setAppIcon: (theme: string): Promise<void> =>
-    ipcRenderer.invoke('window:setAppIcon', theme)
+  setAppIcon: (): Promise<void> =>
+    ipcRenderer.invoke('window:setAppIcon')
 }
 
 contextBridge.exposeInMainWorld('akiConvert', akiConvertAPI)

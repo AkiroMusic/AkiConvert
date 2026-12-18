@@ -96,7 +96,7 @@ function App(): JSX.Element {
         theme = await resolveSystemTheme()
       }
       document.documentElement.dataset.theme = theme
-      window.akiConvert?.setAppIcon(theme)
+      window.akiConvert?.setAppIcon()
     }
     apply()
   }, [settingsTheme, resolveSystemTheme])
@@ -108,7 +108,7 @@ function App(): JSX.Element {
     const unsub = window.akiConvert?.onSystemThemeChanged((systemTheme) => {
       const theme = systemTheme === 'light' ? 'mint' : 'dark'
       document.documentElement.dataset.theme = theme
-      window.akiConvert?.setAppIcon(theme)
+      window.akiConvert?.setAppIcon()
     })
     // Also listen via CSS media query as fallback
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -116,7 +116,7 @@ function App(): JSX.Element {
       if (settingsTheme === 'system') {
         const theme = mq.matches ? 'dark' : 'mint'
         document.documentElement.dataset.theme = theme
-        window.akiConvert?.setAppIcon(theme)
+        window.akiConvert?.setAppIcon()
       }
     }
     mq.addEventListener('change', handler)
